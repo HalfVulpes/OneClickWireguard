@@ -1,6 +1,6 @@
-# One-Click WireGuard for Ubuntu 24.04
+# One-Click WireGuard for Ubuntu 24.04 / 26.04 LTS
 
-This is a single Bash script that installs, configures, and manages a WireGuard server on Ubuntu 24.04. It handles package installs, sane defaults (MTU clamp, forwarding, UFW rules), per-peer IP allocation, and QR output for mobile clients.
+This is a single Bash script that installs, configures, and manages a WireGuard server on Ubuntu 24.04 and 26.04 LTS (kernel 6.x / 7.x). It handles package installs, sane defaults (MTU clamp, forwarding, UFW rules), per-peer IP allocation, and QR output for mobile clients.
 
 ## Quick start
 
@@ -30,8 +30,16 @@ This is a single Bash script that installs, configures, and manages a WireGuard 
 - Show a user's QR: `sudo bash wg.sh show-qr alice`
 - Remove a user: `sudo bash wg.sh remove-user alice`
 - Wipe and reinstall: `sudo bash wg.sh reinstall`
+- Force an update check: `sudo bash wg.sh check-update`
+
+## Update check
+Each invocation does a quick (cached, ≤5s) hash comparison against the upstream `wg.sh` and prints a notice if a newer version is available. The check is non-blocking and never auto-updates.
+
+- Silence it: `WG_NO_UPDATE_CHECK=1 sudo bash wg.sh ...`
+- Point at a fork: `WG_REPO_RAW=https://raw.githubusercontent.com/<you>/<repo>/master/wg.sh sudo bash wg.sh ...`
+- Cache file: `/etc/wireguard/.last-update-check` (TTL 6h)
 
 ## Notes
-- Tested on Ubuntu 24.04 with kernel 6.x; it warns (but does not stop) on other releases.
+- Tested on Ubuntu 24.04 / 26.04 LTS with kernel 6.x and 7.x; it warns (but does not stop) on other releases or older kernels.
 - Run as root/sudo. The script writes to `/etc/wireguard`, `/etc/sysctl.d/99-wireguard.conf`, and systemd for `wg-quick`.
 - Client configs live under `/etc/wireguard/peers/<username>/<username>.conf`.
