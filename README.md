@@ -1,3 +1,5 @@
+# Moved to https://git.leafwolf.net/HalfVulpes/OneClickWireguard. 
+
 # One-Click WireGuard for Ubuntu 24.04 / 26.04 LTS
 
 This is a single Bash script that installs, configures, and manages a WireGuard server on Ubuntu 24.04 and 26.04 LTS (kernel 6.x / 7.x). It handles package installs, sane defaults (MTU clamp, forwarding, UFW rules), per-peer IP allocation, and QR output for mobile clients.
